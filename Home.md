@@ -17,6 +17,7 @@ It tries to do this with helpful formatting and an excessive amount of comments.
 ## Items without functionality
 There of course have to be Items before the Inventory is of any use.
 Items without functionality can be defined very simply, with the `default` statement.
+All you need is a Name, a Description, and optionally an Image!
 ```py
 default cherries = Item( "Cherries" , "Spit the seeds at your foes!" , image = "lezInventory/example_items/images/01_Cherry_Red.png" )
 ```
