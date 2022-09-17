@@ -91,6 +91,8 @@ Equipping it inside the Inventory screeen calls the Item's **equipped** method, 
 If you don't want the Item to do anything on being unequipped, the **unequipped** method can be omitted. It's possible to do the opposite, too - omit the **equipped** method and have the Item only do something on being unequipped.
 ## Full Item Class
 As you may have figured by now, the custom Item is basically put together like a puzzle. Here is the entirety of the class - it covers everything that the Item can do, and what it does by default. Simply take anything you need and overwrite it in your own class, like we did in the two examples above. 
+
+The entire block is explained below.
 ```py
 # init python is python code that runs when the game is launched (init stands for initialization).
 init python:
@@ -138,7 +140,7 @@ init python:
         def unequipped(self, Inventory):
             pass
 ```
-While commented, here is an overview of all the possibilities:
+While commented, here is an overview of the code:
 - **usable** class variable can be set to **True**. This allows the Item to be used inside the Inventory screen, which calls the **used** method. It needs to be overwritten, as it does nothing by default.
 - **equippable** class variable can be set to **True**. This allows the Item to be equipped and unequipped inside the Inventory screen, calling the **equipped** and **unequipped** methods, respectively.
 - **consumed_on_use** can be set to **True** or **False**. This determines whether the Item is removed from the Inventory once its **used** method is called. Default is taken from the **lezInv_settings.consumed_on_use** variable, defined in **lezInv_settings.rpy**. 
