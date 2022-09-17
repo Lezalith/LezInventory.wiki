@@ -34,7 +34,7 @@ Item given DOES NOT HAVE TO BE IN THE INVENTORY, but if it's not, it's added upo
 ```py
 inventory.equip(item = None)
 ```
-Unequips the currently equipped Item. Does nothing if nothing is equipped. Takes no arguments.
+Unequips the currently equipped Item, calling it's **unequipped** method. Does nothing if nothing is equipped. Takes no arguments.
 ```py
 inventory.unequip()
 ```
