@@ -19,7 +19,7 @@ default orange = Item( "Orange" , "Lezalith's massive stash of oranges for makin
 For Items that are usable, equippable or both, you need to define a new Class, subclassed from **Item**. This involves Python code, however I've simplified it to a point where even a Python beginner can do it with their eyes closed!
 
 ## Simplest Usable Item
-This is an example of the simplest usable Item possible. First, we create a new class, after which we can create define the Item with that class.
+This is an example of the simplest usable Item possible. First, we create a new class, after which we can define the Item with that class.
 You can use this as a template when creating your own Items.
 ```py
 # init python is python code that runs when the game is launched (init stands for initialization).
