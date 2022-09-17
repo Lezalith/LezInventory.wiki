@@ -43,6 +43,12 @@ style inventory_slot_text:
     color "000"
     outlines [ (absolute(4), "ffcc11", absolute(0), absolute(0)) ]
 ```
+Style of the **hbox** holding indicators for usable/equippable items.
+```py
+style inventory_slot_indicator_hbox:
+    xalign 1.0
+    offset (-10, 10)
+```
 # Side Menu Styles
 Style of the **frame** holding everything in the side menu.
 ```py
