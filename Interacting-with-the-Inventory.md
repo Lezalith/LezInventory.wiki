@@ -20,7 +20,7 @@ This will be mostly used by the Inventory Screen, as you can **use**/**equip** I
 ```py
 inventory.select(item)
 ```
-Unselect the currently selected Item, if there is one.
+Unselect the currently selected Item, if there is one. Takes no arguments.
 ```py
 inventory.unselect()
 ```
@@ -34,7 +34,7 @@ Item given DOES NOT HAVE TO BE IN THE INVENTORY, but if it's not, it's added upo
 ```py
 inventory.equip(item = None)
 ```
-Unequips the currently equipped Item. Does nothing if nothing is equipped.
+Unequips the currently equipped Item. Does nothing if nothing is equipped. Takes no arguments.
 ```py
 inventory.unequip()
 ```
