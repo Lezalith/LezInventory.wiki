@@ -80,5 +80,5 @@ define lezInv_settings.stackable = False
 What is the default stack_size of Items that have **stackable** set to **True**.
 Requires an **int** (whole number).
 ```py
-define lezInv_settings.stack_size = 3
+define lezInv_settings.stack_size = 1
 ```
