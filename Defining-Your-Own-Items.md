@@ -13,7 +13,7 @@ default orange = Item( "Orange" , "Lezalith's massive stash of oranges for makin
 ```
 - **image** is the image representing the item. The argument follows usual Ren'Py image rules - it can be a Displayable, a string with a path to an image file, or a string corresponding to an **image** statement. It is **None** by default, which creates a Text displayable with the Item's **name**.
 - **stackable** is **False** by default. Setting it to **True** makes the Item stackable, meaning multiples of it can be in one inventory slot.
-- **stack_size** is **0** by default and ignored completely if **stackable** is **False**. It sets how many of this Item can be on the stack. EXCESS ITEMS ARE DISCARDED.
+- **stack_size** is **1** by default and ignored completely if **stackable** is **False**. It sets how many of this Item can be on the stack. EXCESS ITEMS ARE DISCARDED.
 
 # Functional Items
 For Items that are usable, equippable or both, you need to define a new Class, subclassed from **Item**. This involves Python code, however I've simplified it to a point where even a Python beginner can do it with their eyes closed!
