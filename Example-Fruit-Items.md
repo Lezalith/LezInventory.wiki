@@ -220,7 +220,7 @@ init -800 python:
 # Pear
 ![18_Pear](https://user-images.githubusercontent.com/56970124/191106028-04293ad6-4d4a-40e4-b2c1-f83b80ef2d94.png)
 
-Pear is a simple usable item.
+Pear is a simple usable item, one of the few with overwritten init method.
 
 When used, changes the image of the item.
 
