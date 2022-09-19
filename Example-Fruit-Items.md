@@ -220,7 +220,7 @@ init -800 python:
 # Pear
 ![18_Pear](https://user-images.githubusercontent.com/56970124/191106028-04293ad6-4d4a-40e4-b2c1-f83b80ef2d94.png)
 
-Pear is a simple usable item, one of the two with overwritten **__init__** method, other being Lemon.
+Pear is a simple usable item, one of the three with overwritten **__init__** method, others being Lemon and Cranberries.
 
 When used, changes the image of the item.
 
@@ -470,7 +470,7 @@ transform grapes_CC():
 # Lemon
 ![15_Lemon](https://user-images.githubusercontent.com/56970124/190861161-09dc54d5-284e-485b-a919-5349323e4efb.png)
 
-Lemon is a complex equippable item, one of the two with overwritten **__init__** method, other being Pear.
+Lemon is a complex equippable item, one of the three with overwritten **__init__** method, others being Pear and Cranberries.
 
 When equipped, it clears the entire inventory except for itself in the equip slot. When unequipped, it returns the inventory to its original state.
 
@@ -517,6 +517,75 @@ init -800 python:
 
     # Lemon defined.
     lemon = Lemon( "Lemon" , "Not good in combination with other fruits." , "lezInventory/example_items/images/15_Lemon.png" )
+```
+# Cranberries
+![03_Cranberry](https://user-images.githubusercontent.com/56970124/191125583-c69fbc07-a35f-4c84-b993-933206984c1d.png)
+
+Cranberries in the only example fruit item that is both equippable and usable. It is one of the three with overwritten **__init__** method, others being Pear and Lemon.
+
+When equipped, it displays a simple message. Does nothing when unequipped. When used, displays a simple screen showing how many times this item has been equipped.
+
+Unlike Peach, Cranberries has its counter set up in the **__init__** method, meaning the counter is not shared between different defined Cranberries items.
+
+```py
+init -800 python:
+
+    # Class of the Dragon Fruit.
+    class Cranberries(Item):
+
+        # This marks the Item as equippable.
+        equippable = True
+
+        # This marks the Item as usable.
+        usable = True
+
+        # Do not remove this item on use.
+        consumed_on_use = False
+
+        # What happens upon the definition.
+        # THIS CAN BE OMMITED, in case *you* don't need something special in the __init__.
+        # In this case we need to set up the variable that counts times equipped.
+        def __init__(self, *args, **kwargs):
+
+            # Calls the parent class, Item, with everything that it needs.
+            super(Cranberries, self).__init__( *args, **kwargs )
+
+            self.counter = 0
+
+        ## __init__ got ommited, as this Item doesn't take/need any extra arguments.
+
+        # What happens when the Item is Equipped
+        def equipped(self, Inventory):
+
+            self.counter += 1
+
+            # Bring up a Notify with a custom text.
+            return renpy.notify("You eat one berry as you pick the cranberries up.")
+
+        # What happens when the Item is used.
+        def used(self, Inventory):
+
+            # Show a screen.
+            return renpy.show_screen("cranberries_screen")
+
+# Cranberries defined.
+default cranberries = Cranberries( "Cranberries" , "A handful of red berries." , "lezInventory/example_items/images/03_Cranberry.png" )
+
+# Screen that we'll show by Using the Item.
+# Basically the same as Dragon Fruit's screen.
+screen cranberries_screen():
+
+    # Small frame in the bottom right corner
+    frame:
+
+        align (1.0, 1.0)
+        padding (10, 10)
+        offset (-50, -50)
+
+        # Short trivia text, as well as a button to close this screen.
+        vbox:
+            text "You've had [cranberries.counter] cranberry berries so far!"
+            textbutton "(Hide this)" action Hide("cranberries_screen") xalign 0.5
 ```
 # Guava
 ![13_Guava](https://user-images.githubusercontent.com/56970124/190861304-ac106701-b674-4238-9ab2-44c038403441.png)
@@ -807,7 +876,9 @@ default wmelon = WMelon( "Watermelon" , "Bouncy enough to hit other items." , "l
 
 Peach is a usable item.
 
-Upon being used, it shows a message, stating how many Peaches have been used so far. Multiple Peaches with different names and descriptions can be defined, and the counter is shared between them.
+Upon being used, it shows a message, stating how many Peaches have been used so far. 
+
+This information is stored inside a **class variable**, meaning multiple Peach items with different names and descriptions can be defined and the counter is shared among them.
 
 ```py
 init -800 python:
