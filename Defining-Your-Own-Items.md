@@ -41,7 +41,7 @@ init python:
         def used(self, Inventory):
 
             # Show a screen that's defined somewhere.
-            return renpy.show_screen("dragonScreen")
+            renpy.show_screen("dragonScreen")
             
 default exampleVersionDragonFruit = ExampleItem( "Dragon Fruit" , "White as snow on the inside.", 
                                     image = "lezInventory/example_items/images/07_Dragonfruit.png" )
@@ -73,14 +73,14 @@ init python:
         def equipped(self, Inventory):
 
             # Bring up a Notify with a custom text.
-            return renpy.notify("I have been crowned the King of all Fruits!")
+            renpy.notify("I have been crowned the King of all Fruits!")
 
         # What happens when the Item is Unequipped
         #### This is where you want to put your own functionality.
         def unequipped(self, Inventory):
 
             # Bring up a Notify with a different custom text.
-            return renpy.notify("Long live the king...")
+            renpy.notify("Long live the king...")
             
 default exampleVersionApple = ExampleItem( "Apple" , "The King of all the fruits.", 
                                     image = "lezInventory/example_items/images/16_Apple.png" )
@@ -152,3 +152,8 @@ While commented, here is an overview of the code:
 - **consumed_on_unequip** can be set to **True** or **False**. This determines whether the Item is removed from the Inventory once its **unequipped** method is called. Default is taken from the **lezInv_settings.consumed_on_unequip** variable, defined in **lezInv_settings.rpy**. 
 - When being discarded from the inventory, **discarded** method of the item is run.
 - The **__init__** method can often be omitted. It is called when the Item is defined, and needs to be included only when you need additional functionality, like allowing for a new argument (like in the block above) or setting up complicated stuff (The **Lemon** Fruit Item is an example of this).
+
+# Limitations
+There are a couple of limitations when it comes to items. I'd like these gone, but they'd require major changes to the code, more than are worth in my opinion.
+- There **cannot** be **multiple stacks** of the same stackable item present in the Inventory. Should its stack_size be exceeded, extra items are discarded.
+- Equippable items **cannot** be stackable.
